@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Dia de Açaí - Sarandi</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8f9fa; -webkit-tap-highlight-color: transparent; }
+    .payment-card { border: 2px solid #eee; transition: 0.2s; cursor: pointer; border-radius: 16px; }
+    .payment-card.selected { border-color: #ea1d2c; background-color: #fff5f5; color: #ea1d2c; }
+    .logo-shadow { filter: drop-shadow(0 8px 12px rgba(107, 33, 168, 0.2)); }
+  </style>
+</head>
+<body class="antialiased text-gray-800">
+
+  <div id="login-screen" class="fixed inset-0 bg-white z-[100] flex flex-col items-center justify-center p-6 text-center">
+      <div class="relative mb-6">
+        <div class="absolute inset-0 bg-purple-200 rounded-full blur-2xl opacity-30"></div>
+        <img src="https://cdn-icons-png.flaticon.com/512/7039/7039236.png" alt="Logo Dia de Açaí" class="relative w-40 h-40 logo-shadow object-contain">
+      </div>
+      <h1 class="text-3xl font-black text-purple-900 italic mb-2">Dia de Açaí</h1>
+      <p class="text-gray-400 text-[10px] mb-8 font-bold uppercase tracking-[0.2em]">O sabor original de Sarandi</p>
+      <div class="w-full max-w-xs space-y-4">
+          <input type="text" id="client-name" class="w-full p-5 bg-gray-100 rounded-2xl border-none outline-none font-bold text-center focus:ring-2 focus:ring-purple-500 transition" placeholder="Seu Nome">
+          <button onclick="iniciarApp()" class="w-full bg-[#ea1d2c] text-white py-5 rounded-2xl font-black shadow-xl active:scale-95 transition">ENTRAR NO CARDÁPIO</button>
+      </div>
+  </div>
+
+  <div id="main-app" class="hidden max-w-md mx-auto">
+    <header class="sticky top-0 bg-white/95 backdrop-blur-md z-40 border-b p-4 flex justify-between items-center">
+        <div class="flex items-center gap-2">
+            <img src="https://cdn-icons-png.flaticon.com/512/7039/7039236.png" class="w-8 h-8 object-contain">
+            <h2 class="font-black text-purple-900 italic tracking-tighter">DIA DE AÇAÍ</h2>
+        </div>
+        <span class="text-[10px] font-black text-green-600 bg-green-50 px-3 py-1 rounded-full border border-green-100 uppercase">Aberto</span>
+    </header>
+
+    <main class="p-4 space-y-8 pb-32">
+        <section>
+            <h3 class="font-black text-gray-900 text-lg mb-4 italic">Mais Vendidos 🔥</h3>
+            <div class="space-y-3">
+                <div onclick="abrirModal('Copo Kinder 400ml', 28.90, 2, 3, ['Morango','Banana'], ['Nutella','Leite em Pó','Granola'])" class="bg-white p-5 rounded-[28px] border-b-4 border-gray-100 flex flex-col cursor-pointer active:scale-[0.98] transition shadow-sm">
+                    <div class="flex justify-between font-bold text-gray-800"><span>Copo Kinder 400ml</span><span class="text-[#ea1d2c]">R$ 28,90</span></div>
+                    <p class="text-[11px] text-purple-600 font-bold mt-2 uppercase tracking-tighter italic">Morango, Banana, Nutella, Leite em Pó e Granola.</p>
+                </div>
+                <div onclick="abrirModal('Supremo 700ml', 31.90, 2, 4, ['Banana','Morango'], ['Paçoca','Bis','Leite em Pó','M&Ms'])" class="bg-white p-5 rounded-[28px] border-b-4 border-gray-100 flex flex-col cursor-pointer active:scale-[0.98] transition shadow-sm">
+                    <div class="flex justify-between font-bold text-gray-800"><span>Supremo 700ml</span><span class="text-[#ea1d2c]">R$ 31,90</span></div>
+                    <p class="text-[11px] text-purple-600 font-bold mt-2 uppercase tracking-tighter italic">Banana, Morango, Paçoca, Bis, Leite em Pó e M&Ms.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h3 class="font-black text-gray-900 text-lg mb-4 italic">Monte seu Copo 🥣</h3>
+            <div class="space-y-3">
+                <div onclick="abrirModal('Açaí 330ml', 13.50, 2, 1)" class="bg-white p-5 rounded-[24px] border-b-4 border-gray-100 flex flex-col cursor-pointer shadow-sm">
+                    <div class="flex justify-between font-bold uppercase text-sm"><span>Açaí 330ml</span><span class="text-[#ea1d2c]">R$ 13,50</span></div>
+                    <span class="text-[10px] text-gray-400 mt-1 font-bold uppercase italic">2 Frutas + 1 Complemento Grátis</span>
+                </div>
+                <div onclick="abrirModal('Açaí 500ml', 18.90, 3, 2)" class="bg-white p-5 rounded-[24px] border-b-4 border-gray-100 flex flex-col cursor-pointer shadow-sm">
+                    <div class="flex justify-between font-bold uppercase text-sm"><span>Açaí 500ml</span><span class="text-[#ea1d2c]">R$ 18,90</span></div>
+                    <span class="text-[10px] text-gray-400 mt-1 font-bold uppercase italic">3 Frutas + 2 Complementos Grátis</span>
+                </div>
+                <div onclick="abrirModal('Açaí 700ml', 24.90, 4, 3)" class="bg-white p-5 rounded-[24px] border-b-4 border-gray-100 flex flex-col cursor-pointer shadow-sm">
+                    <div class="flex justify-between font-bold uppercase text-sm"><span>Açaí 700ml</span><span class="text-[#ea1d2c]">R$ 24,90</span></div>
+                    <span class="text-[10px] text-gray-400 mt-1 font-bold uppercase italic">4 Frutas + 3 Complementos Grátis</span>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h3 class="font-black text-gray-900 text-lg mb-4 italic text-left">Bebidas Geladas 🥤</h3>
+            <div class="space-y-3">
+                <div class="bg-white p-5 rounded-[24px] border-b-4 border-gray-100 flex justify-between items-center shadow-sm">
+                    <div class="text-left">
+                        <span class="font-bold text-gray-800">Água Mineral 500ml</span><br>
+                        <span class="text-[#ea1d2c] font-black text-sm">R$ 2,50</span>
+                    </div>
+                    <button onclick="addItemDireto('Água Mineral 500ml', 2.50)" class="bg-green-500 text-white px-6 py-3 rounded-xl font-black text-xs shadow-lg active:scale-90 transition uppercase">+ ADD</button>
+                </div>
+                <div class="bg-white p-5 rounded-[24px] border-b-4 border-gray-100 flex justify-between items-center shadow-sm">
+                    <div class="text-left">
+                        <span class="font-bold text-gray-800">Coca-Cola Lata 350ml</span><br>
+                        <span class="text-[#ea1d2c] font-black text-sm">R$ 5,00</span>
+                    </div>
+                    <button onclick="addItemDireto('Coca-Cola Lata 350ml', 5.00)" class="bg-green-500 text-white px-6 py-3 rounded-xl font-black text-xs shadow-lg active:scale-90 transition uppercase">+ ADD</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="bag-bar" class="fixed bottom-0 left-0 right-0 p-4 bg-white/80 backdrop-blur-md border-t hidden z-50">
+        <button onclick="verSacola()" class="w-full bg-[#ea1d2c] text-white h-16 rounded-2xl flex justify-between items-center px-6 font-black shadow-2xl">
+            <div class="flex items-center gap-3"><span id="bag-count" class="bg-black/20 px-2 rounded-lg">0</span><span>REVISAR PEDIDO</span></div>
+            <span id="bag-total">R$ 0,00</span>
+        </button>
+    </div>
+
+    <div id="modal-item" class="fixed inset-0 z-[60] bg-black/60 hidden">
+        <div class="absolute bottom-0 left-0 right-0 bg-white rounded-t-[40px] max-h-[92vh] overflow-y-auto p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h2 id="m-nome" class="text-xl font-black text-purple-900 uppercase italic text-left"></h2>
+                <button onclick="fecharModal()" class="w-10 h-10 flex items-center justify-center bg-gray-100 rounded-full text-gray-400 text-xl font-bold">✕</button>
+            </div>
+            <div class="space-y-6 mb-32 text-left">
+                <div class="bg-purple-50 p-4 rounded-2xl border border-purple-100 text-[11px] font-black text-purple-700 uppercase">
+                    Extras: Fruta +R$ 2,50 | Complemento +R$ 3,50
+                </div>
+                <div><h4 class="font-black text-xs uppercase text-gray-400 mb-3 italic">Escolha as Frutas (<span id="f-limit-text">0/0</span>)</h4><div id="list-f" class="grid gap-2"></div></div>
+                <div><h4 class="font-black text-xs uppercase text-gray-400 mb-3 italic">Complementos (<span id="c-limit-text">0/0</span>)</h4><div id="list-c" class="grid gap-2"></div></div>
+                <textarea id="m-obs" class="w-full bg-gray-100 rounded-2xl p-4 text-sm font-bold outline-none" placeholder="Ex: Sem granola..."></textarea>
+            </div>
+            <div class="fixed bottom-0 left-0 right-0 p-6 bg-white border-t">
+                <button onclick="addSacola()" class="w-full bg-[#ea1d2c] text-white py-5 rounded-2xl font-black uppercase flex justify-between px-8">
+                    <span>Adicionar</span><span id="m-total-display">R$ 0,00</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="checkout" class="fixed inset-0 z-[70] bg-white hidden overflow-y-auto p-6">
+        <button onclick="verSacola()" class="text-[#ea1d2c] font-black text-lg mb-8 uppercase flex items-center gap-2 italic">❮ Voltar</button>
+        <div id="lista-checkout" class="space-y-4 mb-8"></div>
+        <input id="addr" type="text" placeholder="Rua, número e bairro em Sarandi" class="w-full p-5 bg-gray-100 rounded-2xl font-bold outline-none border-2 border-transparent focus:border-purple-500 mb-6">
+        
+        <div class="grid grid-cols-3 gap-2 mb-6">
+            <div onclick="setPagamento('Pix')" class="payment-card p-4 text-center font-black text-[10px]" id="pay-pix">PIX</div>
+            <div onclick="setPagamento('Cartão')" class="payment-card p-4 text-center font-black text-[10px]" id="pay-card">CARTÃO</div>
+            <div onclick="setPagamento('Dinheiro')" class="payment-card p-4 text-center font-black text-[10px]" id="pay-cash">DINHEIRO</div>
+        </div>
+
+        <div id="area-pix" class="hidden p-5 bg-purple-50 rounded-[24px] text-center border-2 border-purple-100 mb-6">
+            <p class="text-[10px] font-black text-purple-400 uppercase">Chave Pix Telefone:</p>
+            <p class="text-xl font-black text-purple-900">47992657218</p>
+        </div>
+
+        <div id="area-troco" class="hidden bg-gray-50 p-5 rounded-[24px] mb-6">
+            <input type="number" id="v-dinheiro" oninput="calcTroco()" placeholder="Troco para quanto?" class="w-full p-4 rounded-xl font-black bg-white outline-none">
+            <p id="txt-troco" class="text-[11px] font-black text-green-600 mt-3 italic"></p>
+        </div>
+
+        <div class="bg-purple-900 p-8 rounded-[32px] text-white font-black text-center shadow-2xl mb-6">
+            <p class="text-xs text-purple-300 uppercase mb-1">TOTAL COM ENTREGA</p>
+            <p class="text-4xl italic"><span id="total-final">R$ 0,00</span></p>
+            <p class="text-[9px] text-purple-400 mt-2 uppercase font-bold">+ Taxa Sarandi (R$ 7,50) inclusa</p>
+        </div>
+
+        <button onclick="dispararWhatsApp()" class="w-full bg-[#25D366] text-white py-6 rounded-[24px] font-black text-lg shadow-xl active:scale-95 transition-all mb-10 uppercase">
+            Enviar Pedido via WhatsApp
+        </button>
+    </div>
+  </div>
+
+  <script>
+    let sacola = []; let cur = null; let nome = ''; let pag = ''; let totalGeral = 0;
+    const db = { f: ['Morango', 'Banana', 'Uva', 'Manga', 'Kiwi'], c: ['Nutella', 'Leite em Pó', 'Granola', 'Leite Condensado', 'Paçoca', 'Oreo', 'M&Ms', 'Bis', 'Coco Ralado', 'Chocoball', 'Kit Kat', 'Mel', 'Cereais'] };
+
+    function iniciarApp() {
+        nome = document.getElementById('client-name').value;
+        if(!nome) return alert("Digite seu nome!");
+        document.getElementById('login-screen').classList.add('hidden');
+        document.getElementById('main-app').classList.remove('hidden');
+    }
+
+    function abrirModal(n, p, fL, cL, fS=[], cS=[]) {
+        cur = { nome: n, preco: p, fL: fL, cL: cL, f: [...fS], c: [...cS] };
+        document.getElementById('m-nome').innerText = n;
+        renderOps('list-f', db.f, 'f');
+        renderOps('list-c', db.c, 'c');
+        calcModal();
+        document.getElementById('modal-item').classList.remove('hidden');
+    }
+
+    function renderOps(id, list, type) {
+        document.getElementById(id).innerHTML = list.map(opt => {
+            const isSel = cur[type].includes(opt);
+            return `<div onclick="toggleOpt('${type}','${opt}')" class="p-4 rounded-xl border-2 flex justify-between items-center transition-all ${isSel ? 'border-purple-600 bg-purple-50 text-purple-900 shadow-sm' : 'border-gray-50 bg-gray-50 text-gray-500'}">
+                <span class="text-xs font-black uppercase">${opt}</span>
+                <div class="w-6 h-6 rounded-full border-2 ${isSel ? 'bg-purple-600 border-purple-600' : 'border-gray-300'}"></div>
+            </div>`;
+        }).join('');
+    }
+
+    function toggleOpt(type, val) {
+        const i = cur[type].indexOf(val);
+        if(i > -1) cur[type].splice(i, 1); else cur[type].push(val);
+        renderOps(type === 'f' ? 'list-f' : 'list-c', db[type === 'f' ? 'f' : 'c'], type);
+        calcModal();
+    }
+
+    function calcModal() {
+        const extraF = Math.max(0, cur.f.length - cur.fL) * 2.50;
+        const extraC = Math.max(0, cur.c.length - cur.cL) * 3.50;
+        const totalItem = cur.preco + extraF + extraC;
+        document.getElementById('f-limit-text').innerText = `${cur.f.length}/${cur.fL}`;
+        document.getElementById('c-limit-text').innerText = `${cur.c.length}/${cur.cL}`;
+        document.getElementById('m-total-display').innerText = `R$ ${totalItem.toFixed(2).replace('.', ',')}`;
+    }
+
+    function fecharModal() { document.getElementById('modal-item').classList.add('hidden'); }
+
+    function addSacola() {
+        const extraF = Math.max(0, cur.f.length - cur.fL) * 2.50;
+        const extraC = Math.max(0, cur.c.length - cur.cL) * 3.50;
+        const total = cur.preco + extraF + extraC;
+        sacola.push({...cur, total, obs: document.getElementById('m-obs').value});
+        updateBag(); fecharModal();
+    }
+
+    function addItemDireto(nome, preco) {
+        sacola.push({nome: nome, total: preco, f: [], c: [], obs: ''});
+        updateBag();
+        // Feedback visual simples
+        const btn = event.target;
+        const originalText = btn.innerText;
+        btn.innerText = "OK!";
+        btn.classList.replace('bg-green-500', 'bg-purple-600');
+        setTimeout(() => {
+            btn.innerText = originalText;
+            btn.classList.replace('bg-purple-600', 'bg-green-500');
+        }, 800);
+    }
+
+    function updateBag() {
+        const sub = sacola.reduce((acc, i) => acc + i.total, 0);
+        totalGeral = sub + 7.50;
+        document.getElementById('bag-count').innerText = sacola.length;
+        document.getElementById('bag-total').innerText = `R$ ${totalGeral.toFixed(2).replace('.', ',')}`;
+        document.getElementById('bag-bar').classList.toggle('hidden', sacola.length === 0);
+    }
+
+    function verSacola() {
+        document.getElementById('checkout').classList.toggle('hidden');
+        document.getElementById('lista-checkout').innerHTML = sacola.map((i, idx) => `
+            <div class="flex justify-between items-center bg-white p-5 rounded-3xl border shadow-sm mb-3">
+                <div class="text-left">
+                    <b class="text-purple-900 uppercase text-xs italic">${i.nome}</b>
+                    ${i.f.length > 0 || i.c.length > 0 ? `<br><p class="text-[10px] text-gray-400 font-bold uppercase leading-tight mt-1">${[...i.f, ...i.c].join(', ')}</p>` : ''}
+                </div>
+                <button onclick="remover(${idx})" class="w-10 h-10 flex items-center justify-center bg-red-50 text-red-500 rounded-full font-black">✕</button>
+            </div>`).join('');
+        document.getElementById('total-final').innerText = `R$ ${totalGeral.toFixed(2).replace('.',',')}`;
+    }
+
+    function remover(idx) { sacola.splice(idx, 1); if(sacola.length === 0) document.getElementById('checkout').classList.add('hidden'); verSacola(); updateBag(); }
+
+    function setPagamento(t) {
+        pag = t;
+        document.querySelectorAll('.payment-card').forEach(c => c.classList.remove('selected'));
+        document.getElementById('pay-' + (t==='Pix'?'pix':t==='Cartão'?'card':'cash')).classList.add('selected');
+        document.getElementById('area-pix').classList.toggle('hidden', t !== 'Pix');
+        document.getElementById('area-troco').classList.toggle('hidden', t !== 'Dinheiro');
+    }
+
+    function calcTroco() {
+        const val = parseFloat(document.getElementById('v-dinheiro').value);
+        const txt = document.getElementById('txt-troco');
+        if(val > totalGeral) {
+            txt.innerText = `Levar R$ ${(val - totalGeral).toFixed(2).replace('.',',')} de troco`;
+            txt.classList.remove('hidden');
+        } else { txt.classList.add('hidden'); }
+    }
+
+    function dispararWhatsApp() {
+        const addr = document.getElementById('addr').value;
+        const valDinheiro = document.getElementById('v-dinheiro').value;
+        if(!addr || !pag) return alert("Preencha Endereço e Pagamento!");
+        let msg = `*🟣 NOVO PEDIDO - DIA DE AÇAÍ*\n\n👤 *CLIENTE:* ${nome}\n📍 *ENDEREÇO:* ${addr}\n💳 *PAGAMENTO:* ${pag}\n`;
+        if(pag === 'Pix') msg += `✅ *CHAVE PIX:* 47992657218\n`;
+        if(pag === 'Dinheiro' && valDinheiro) msg += `💵 *DINHEIRO:* R$ ${valDinheiro}\n🔙 *TROCO:* R$ ${(parseFloat(valDinheiro)-totalGeral).toFixed(2).replace('.',',')}\n`;
+        msg += `\n*🛒 ITENS:*\n`;
+        sacola.forEach(i => {
+            msg += `• ${i.nome} (R$ ${i.total.toFixed(2).replace('.',',')})\n`;
+            if(i.f.length > 0 || i.c.length > 0) msg += `  _${[...i.f, ...i.c].join(', ')}_\n`;
+            if(i.obs) msg += `  _Obs: ${i.obs}_\n`;
+        });
+        msg += `\n💰 *TOTAL COM TAXA: R$ ${totalGeral.toFixed(2).replace('.',',')}*`;
+        window.open(`https://api.whatsapp.com/send?phone=5544988569863&text=${encodeURIComponent(msg)}`, '_blank');
+    }
+  </script>
+</body>
+</html>
